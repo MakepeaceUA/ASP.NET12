@@ -1,0 +1,54 @@
+@host = http://localhost:5227
+
+### 1. Получить список доступных продуктов
+GET {{host}}/api/products
+Accept: application/json
+
+###
+
+### 2. Идентификация (генерирует или возвращает существующий UserId в Cookie)
+GET {{host}}/api/identify
+Accept: application/json
+
+###
+
+### 3. Добавление товара в корзину (Ноутбук, ID=1, количество=2)
+POST {{host}}/api/cart/add/1?quantity=2
+Accept: application/json
+
+###
+
+### 4. Добавление товара в корзину (Игровая мышь, ID=5, количество=1)
+POST {{host}}/api/cart/add/5
+Accept: application/json
+
+###
+
+### 5. Получение содержимого корзины (покажет добавленные товары и общую сумму)
+GET {{host}}/api/cart
+Accept: application/json
+
+###
+
+### 6. Очистка корзины
+POST {{host}}/api/cart/clear
+Accept: application/json
+
+###
+
+### 7. Ошибка: добавление несуществующего товара (404)
+POST {{host}}/api/cart/add/999
+Accept: application/json
+
+###
+
+### 8. Ошибка: некорректное количество (400)
+POST {{host}}/api/cart/add/1?quantity=-5
+Accept: application/json
+
+###
+
+### 9. Ошибка: некорректный GUID в куки UserId (проверка валидации Middleware)
+GET {{host}}/api/identify
+Cookie: UserId=invalid-guid-string-here
+Accept: application/json
